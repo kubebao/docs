@@ -23,8 +23,9 @@ make check
 ```
 
 If Hugo is outside your `PATH`, set `HUGO` to the executable's absolute path.
-The build reads local Git objects. It needs the release tag, page history and
-the `gh-pages` branch. It leaves the operator checkout unchanged.
+The build reads local Git objects. It needs the release tag, the stable manual
+commit from `release-0.7`, page history and the `gh-pages` branch.
+It leaves the operator checkout unchanged.
 
 A successful check prints the operator and Pages commits and writes the site
 to `.build/compatibility/site/`. The adjacent `build.json` records the inputs,
@@ -41,7 +42,7 @@ default. The checked-out branch and uncommitted changes do not affect that build
 
 | Reader path | Source at the pinned revisions |
 | --- | --- |
-| `/docs/` | Stable 0.7.x manual from the `0.7.1` release tag |
+| `/docs/` | Stable 0.7.x manual for `0.7.1` with the [recovery corrections](https://github.com/kubebao/openbao-operator/pull/1188) |
 | `/0.6.x/docs/` | Previous stable manual from `website/snapshots/0.6.x` |
 | `/next/docs/` | Operator development manual from `website/content/docs`, marked unreleased |
 | `/project/`, `/releases/`, `/contribute/` | Shared pages from `website/content` |

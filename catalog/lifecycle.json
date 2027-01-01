@@ -1,7 +1,8 @@
 {
   "repository": "openbao-operator",
-  "commit": "e1d31b6e0a4ef1fc6f0ea43a53e836ea2a2cac27",
+  "commit": "c53c24c9138a88e708d573ad0495200f94fc8871",
   "release": "0.7.1",
   "stable": "7d0bb98920521b75083fb8ae9d7b0bbdcd199e09",
-  "pages": "7bf43a8c344934f5687176b54a640238d63af889"
+  "pages": "bd66e6fcf154b1f184714d720d1c003c9d92c4c0",
+  "stableManual": "53872f1cc402ca9e7753554ee75dcf81cd28b520"
 }

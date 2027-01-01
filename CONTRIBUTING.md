@@ -82,8 +82,10 @@ existence only. Review the referenced code to confirm the documented behavior.
    operator commit. Check the source revision in the publication message.
    A later update to another channel can move the branch tip.
 2. Update `commit` and `pages` together in [the catalog](catalog/lifecycle.json).
-   Confirm that the release tag resolves to `stable` and that the operator
-   version data agrees with the renderer mounts.
+   Confirm that the release tag resolves to `stable`. Set `stableManual` to
+   the commit selected by `sourceRef` in the operator’s `website/data/version_lines.yaml`.
+   If that value names the release tag, use the same commit for both fields.
+   For a later commit, review the documentation changes against the tag.
 3. Review any changes to source exceptions or redirect destinations against
    those revisions. Correct the source when possible.
 4. Run `make check`. Review `.build/compatibility/build.json` and the affected

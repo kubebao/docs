@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from handbook import sources
+from handbook.lifecycle import stable_source
 from handbook.sources import Invalid, Source
 
 
@@ -63,6 +64,28 @@ class Inputs(unittest.TestCase):
             self.assertEqual(sources.select(self.repo, self.commit).commit, self.commit)
         with self.assertRaises(Invalid):
             sources.select(self.repo, self.commit)
+
+    def test_pinned_manual_requires_the_reviewed_backport(self):
+        self.git("commit", "-qam", "Correct the stable manual")
+        manual = self.git("rev-parse", "HEAD")
+        source = Source(self.repo, self.commit)
+        tag = sources.LIFECYCLE["release"]
+        with patch.dict(sources.LIFECYCLE, commit=self.commit, stable=self.commit, stableManual=manual):
+            self.assertEqual(stable_source(source, f'sourceRef: "{manual}"').commit, manual)
+            with self.assertRaisesRegex(Invalid, "review the stable manual"):
+                stable_source(source, f'sourceRef: "{tag}"')
+            candidate = Source(self.repo, manual)
+            self.assertEqual(stable_source(candidate, f'sourceRef: "{tag}"').commit, self.commit)
+
+    def test_pinning_a_manual_does_not_allow_product_changes(self):
+        (self.repo / "main.go").write_text("package main\n")
+        self.git("add", "main.go")
+        self.git("commit", "-qm", "Change the operator")
+        manual = self.git("rev-parse", "HEAD")
+        source = Source(self.repo, self.commit)
+        with patch.dict(sources.LIFECYCLE, commit=self.commit, stable=self.commit, stableManual=manual):
+            with self.assertRaisesRegex(Invalid, "also changes main.go"):
+                stable_source(source, f'sourceRef: "{manual}"')
 
     def test_author_edits_are_limited_to_tracked_current_pages(self):
         self.snapshot.write_text("# Changed snapshot\n")
