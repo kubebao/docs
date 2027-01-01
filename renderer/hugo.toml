@@ -1,0 +1,100 @@
+baseURL = "https://docs.kubebao.org/"
+locale = "en-US"
+title = "OpenBao Operator"
+enableGitInfo = false
+disableKinds = ["taxonomy", "term", "RSS"]
+defaultContentVersion = "0.7.x"
+defaultContentVersionInSubdir = false
+
+# Staged lastmod values must not change publication dates or sort order.
+[frontmatter]
+date = ["date", "publishDate"]
+publishDate = ["publishDate", "date"]
+
+[params]
+description = "OpenBao Operator documentation for secure lifecycle management on Kubernetes."
+repository = "https://github.com/kubebao/openbao-operator"
+repository_api = "https://api.github.com/repos/kubebao/openbao-operator"
+
+[versions."0.7.x"]
+weight = 1
+
+[versions."0.6.x"]
+weight = 2
+
+[versions.next]
+weight = 3
+
+# The assembler stages Next and the frozen snapshot from the selected commit.
+# Stable comes from the release tag. Shared pages appear once at the site root.
+[[module.mounts]]
+source = "release-lines/0.7.x/content"
+# The contributor handbook owns architecture. Keep the legacy redirects out of search.
+files = ["_index.md", "docs/_index.md", "docs/{get-started,configure,security,operate,reference}/**"]
+target = "content"
+[module.mounts.sites.matrix]
+versions = ["0.7.x"]
+
+[[module.mounts]]
+source = "content"
+target = "content"
+files = ["project/**", "releases/**", "contribute/**"]
+[module.mounts.sites.matrix]
+versions = ["0.7.x"]
+
+[[module.mounts]]
+source = "snapshots/0.6.x"
+target = "content"
+[module.mounts.sites.matrix]
+versions = ["0.6.x"]
+
+[[module.mounts]]
+source = "content"
+target = "content"
+files = ["_index.md", "docs/**"]
+[module.mounts.sites.matrix]
+versions = ["next"]
+
+[[module.mounts]]
+source = "data"
+target = "data"
+
+[[module.mounts]]
+source = "release-lines/data"
+target = "data"
+
+[outputs]
+home = ["HTML", "JSON", "LLMS"]
+
+[outputFormats.Markdown]
+mediaType = "text/markdown"
+baseName = "index"
+isPlainText = true
+permalinkable = false
+
+[outputFormats.LLMS]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+permalinkable = false
+
+[[cascade]]
+outputs = ["HTML", "Markdown", "LLMS"]
+[cascade.target]
+path = "/docs"
+
+[[cascade]]
+outputs = ["HTML", "Markdown"]
+[cascade.target]
+path = "/docs/**"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+
+[minify]
+minifyOutput = true

@@ -1,0 +1,13 @@
+{{ if and (not .Params.hideToc) (gt (len .TableOfContents) 32) }}
+{{- $line := index hugo.Data.version_lines site.Version.Name -}}
+<aside class="page-toc">
+  <p>On this page</p>
+  {{ .TableOfContents }}
+  {{ with .File }}
+    {{- $own := or $.IsHome (eq $.Section "docs") -}}
+    {{- $branch := cond $own $line.branch "main" -}}
+    {{- $root := cond $own $line.contentRoot "website/content" -}}
+    <a class="edit-link" href="{{ site.Params.repository }}/edit/{{ $branch }}/{{ $root }}/{{ .Path }}">Edit this page <span>↗</span></a>
+  {{ end }}
+</aside>
+{{ end }}
