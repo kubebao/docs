@@ -10,6 +10,7 @@ from .sources import (
     ROOT,
     Source,
     digest,
+    git,
     read_json,
     require,
     write_json,
@@ -50,7 +51,7 @@ def review_sources(tree, line, pages, directory, accepted):
             base, at, release = path.partition(" at ")
             if at:
                 require(
-                    tree.commit == LIFECYCLE["stable"] and release == LIFECYCLE["release"],
+                    line == "0.7.x" and release == LIFECYCLE["release"],
                     f"review cross-version evidence {path}",
                 )
             if base not in groups:
@@ -70,15 +71,39 @@ def review_sources(tree, line, pages, directory, accepted):
     }
 
 
+def stable_source(source, versions):
+    """Keep the published baseline fixed. Candidates can select a documentation-only backport."""
+    refs = re.findall(r'^\s*sourceRef: "([^"]+)"', versions, flags=re.MULTILINE)
+    if refs == [LIFECYCLE["release"]]:
+        return Source(source.repo, LIFECYCLE["stable"])
+
+    require(
+        source.commit != LIFECYCLE["commit"] and len(refs) == 1,
+        "review changes to the lifecycle version selection",
+    )
+    stable = Source(source.repo, refs[0])
+    base = LIFECYCLE["stable"]
+    require(
+        git(source.repo, "merge-base", base, stable.commit).decode().strip() == base,
+        "the stable manual must descend from the release tag",
+    )
+    changed = git(source.repo, "diff", "--no-renames", "--name-only", "-z", base, stable.commit)
+    for path in changed.decode().split("\0")[:-1]:
+        require(
+            path in ("website/content/_index.md", "website/data/navigation.yaml")
+            or (path.startswith("website/content/docs/") and path.endswith(".md")),
+            f"stable documentation commit also changes {path}",
+        )
+    return stable
+
+
 def prepare(site, source):
     # Only the central renderer can provide templates, executable tools and Hugo config.
     shutil.copytree(ROOT / "renderer", site)
-    stable = Source(source.repo, LIFECYCLE["stable"])
     for filename in ("navigation.yaml", "navigation_0_6_x.yaml", "version_lines.yaml"):
         source.copy("website/data/" + filename, site / "data" / filename)
     versions = (site / "data/version_lines.yaml").read_text()
-    refs = re.findall(r'^\s*sourceRef: "([^"]+)"', versions, flags=re.MULTILINE)
-    require(refs == [LIFECYCLE["release"]], "review changes to the lifecycle version selection")
+    stable = stable_source(source, versions)
     require(
         source.read(".hugo-version").strip() == (ROOT / ".hugo-version").read_bytes().strip(),
         "Hugo version mismatch",
@@ -133,7 +158,7 @@ def prepare(site, source):
                 not re.search(r"^lastmod:", header, re.MULTILINE), f"conflicting date in {name}"
             )
             path.write_text(f'---\nlastmod: "{date}"\n' + text[4:])
-    return evidence
+    return evidence, stable.commit
 
 
 def redirect(site, dest):

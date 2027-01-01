@@ -104,7 +104,7 @@ def assemble(args, source, work):
     staged = work / "verified"
     root = staged / "site"
     staged.mkdir()
-    evidence = lifecycle.prepare(docs, source)
+    evidence, stable_commit = lifecycle.prepare(docs, source)
     subprocess.run(
         [
             binary,
@@ -136,7 +136,7 @@ def assemble(args, source, work):
         "hugo": version,
         "python": sys.version.split()[0],
         "release": LIFECYCLE["release"],
-        "stable": LIFECYCLE["stable"],
+        "stable": stable_commit,
         "inputs": {"lifecycle": source.commit},
         "editedFiles": {path: digest(raw) for path, raw in source.edits.items()},
         "html": len(documents),
