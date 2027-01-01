@@ -61,7 +61,7 @@ def review_sources(tree, line, pages, directory, accepted):
             accepted.get(page) == paths or (paths and set(paths) <= set(accepted.get(page, []))),
             f"review missing {line} source evidence in {page} {paths}",
         )
-    if not tree.edits and tree.commit in (LIFECYCLE["commit"], LIFECYCLE["stable"]):
+    if not tree.edits and tree.commit in (LIFECYCLE["commit"], LIFECYCLE["stableManual"]):
         require(missing == accepted, f"refresh source exceptions for {line}")
     return {
         "pages": checked,
@@ -74,15 +74,14 @@ def review_sources(tree, line, pages, directory, accepted):
 def stable_source(source, versions):
     """Keep the published baseline fixed. Candidates can select a documentation-only backport."""
     refs = re.findall(r'^\s*sourceRef: "([^"]+)"', versions, flags=re.MULTILINE)
-    if refs == [LIFECYCLE["release"]]:
-        return Source(source.repo, LIFECYCLE["stable"])
-
-    require(
-        source.commit != LIFECYCLE["commit"] and len(refs) == 1,
-        "review changes to the lifecycle version selection",
-    )
-    stable = Source(source.repo, refs[0])
+    require(len(refs) == 1, "expected one stable sourceRef")
     base = LIFECYCLE["stable"]
+    commit = base if refs[0] == LIFECYCLE["release"] else refs[0]
+    if source.commit == LIFECYCLE["commit"]:
+        require(commit == LIFECYCLE["stableManual"], "review the stable manual commit")
+    stable = Source(source.repo, commit)
+    if commit == base:
+        return stable
     require(
         git(source.repo, "merge-base", base, stable.commit).decode().strip() == base,
         "the stable manual must descend from the release tag",
