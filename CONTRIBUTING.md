@@ -1,0 +1,89 @@
+# Contribute to the OpenBao Operator handbook
+
+Change prose, examples, navigation and API reference sources in
+[openbao-operator](https://github.com/kubebao/openbao-operator/tree/main/website).
+Follow its [editorial guide](https://github.com/kubebao/openbao-operator/blob/main/website/EDITORIAL.md).
+Change the presentation and local build here.
+
+## Preview a change
+
+[Set up the two checkouts](README.md#run-the-compatibility-check) first.
+Use a full operator commit ID to preview a different revision.
+
+```sh
+revision=$(git -C "$LIFECYCLE_REPO" rev-parse HEAD)
+make docs-build LIFECYCLE_COMMIT="$revision"
+```
+
+To include local edits to existing Markdown files, run the following command
+with the same checkout and revision.
+
+```sh
+make docs-serve LIFECYCLE_COMMIT="$revision" EDIT=1
+```
+
+Author mode reads tracked Markdown under `website/content/` once. It omits the
+revision label for an edited page. Commit new pages, renames, deletions and
+navigation changes in the operator repository before previewing them. Local
+edits to release snapshots, layouts or scripts in that checkout have no effect.
+
+Each build replaces its own output only after validation succeeds. A failed
+build leaves the last successful output in place.
+
+| Build | Site directory |
+| --- | --- |
+| Default build or preview | `.build/pinned/site/` |
+| Different operator commit | `.build/candidate/site/` |
+| Local Markdown edits | `.build/author/site/` |
+| Published site comparison | `.build/compatibility/site/` |
+
+## Check a renderer change
+
+1. Edit [layouts](renderer/layouts/), [assets](renderer/assets/) or the
+   [assembler](handbook/). Keep product prose in the operator repository.
+2. Run `make test` to check source selection, URL handling and output replacement.
+3. Run `make check` without overrides. It runs the tests, renders all three
+   lines and compares them with the Pages snapshot. A candidate or author
+   preview cannot replace this comparison.
+4. For a presentation change, check the affected pages at narrow and wide
+   widths. Follow the version switcher and search results. Verify keyboard
+   focus and compare a copied command with the Markdown source.
+5. Sign off commits with `git commit -s`. Include the revisions, check results
+   and any intended output differences in the pull request.
+
+### Compatibility contract
+
+The assembler reads Git objects from the operator clone. It uses this
+repository's Hugo configuration, templates, assets and scripts. It checks the
+generated API pages before adding Git dates to the temporary copy.
+
+The comparison covers every HTML route in the published root site. The
+`edge/` and `nightly/` trees have separate publishers. The check preserves
+canonical URLs, existing anchors, headings with IDs, final redirect targets,
+sitemap URLs and dates. The search indexes, `CNAME` and `.nojekyll` must match
+the published bytes. New output formats can coexist with the published HTML.
+
+[Redirect corrections](catalog/redirects.json) remove intermediate hops from
+legacy URLs in the staged ledger. Each correction records the original and
+final destinations. The operator's ledger stays unchanged.
+
+[Source exceptions](catalog/lifecycle-evidence.json) record unresolved
+`verifiedBy` paths for the stable and Next manuals. An empty list means the
+page has no source list. The pinned build requires an exact match. A preview
+can resolve existing gaps. New gaps fail the build. These checks verify path
+existence only. Review the referenced code to confirm the documented behavior.
+
+## Update the baseline
+
+1. Find the `gh-pages` commit that published the root site for the intended
+   operator commit. Check the source revision in the publication message.
+   A later update to another channel can move the branch tip.
+2. Update `commit` and `pages` together in [the catalog](catalog/lifecycle.json).
+   Confirm that the release tag resolves to `stable` and that the operator
+   version data agrees with the renderer mounts.
+3. Review any changes to source exceptions or redirect destinations against
+   those revisions. Correct the source when possible.
+4. Run `make check`. Review `.build/compatibility/build.json` and the affected
+   manual pages before proposing the update.
+
+The operator repository controls the live site. A change here does not deploy it.

@@ -1,0 +1,53 @@
+{
+  "ledgerSha256": "e2d31a696c6fb4650a3eff1b05b2b0250d3a1dc65f588b6194cf240cd974ee17",
+  "overrides": {
+    "/docs/0.4.0/get-started/operator-authentication/": [
+      "/docs/get-started/operator-authentication/",
+      "/docs/configure/operator-authentication/"
+    ],
+    "/docs/0.4.0/get-started/operator-authorization/": [
+      "/docs/get-started/operator-authorization/",
+      "/docs/configure/operator-authorization/"
+    ],
+    "/docs/0.4.0/get-started/operator-identity/": [
+      "/docs/get-started/operator-authentication/",
+      "/docs/configure/operator-authentication/"
+    ],
+    "/docs/0.4.0/reference/operator-upgrade-compatibility/": [
+      "/docs/reference/operator-upgrades/",
+      "/docs/operate/upgrade-operator/"
+    ],
+    "/docs/get-started/operator-authentication/": [
+      "/docs/get-started/operator-authentication/",
+      "/docs/configure/operator-authentication/"
+    ],
+    "/docs/get-started/operator-authorization/": [
+      "/docs/get-started/operator-authorization/",
+      "/docs/configure/operator-authorization/"
+    ],
+    "/docs/get-started/operator-identity/": [
+      "/docs/get-started/operator-authentication/",
+      "/docs/configure/operator-authentication/"
+    ],
+    "/docs/next/get-started/operator-authentication/": [
+      "/next/docs/get-started/operator-authentication/",
+      "/next/docs/configure/operator-authentication/"
+    ],
+    "/docs/next/get-started/operator-authorization/": [
+      "/next/docs/get-started/operator-authorization/",
+      "/next/docs/configure/operator-authorization/"
+    ],
+    "/docs/next/get-started/operator-identity/": [
+      "/next/docs/get-started/operator-authentication/",
+      "/next/docs/configure/operator-authentication/"
+    ],
+    "/docs/next/reference/operator-upgrade-compatibility/": [
+      "/next/docs/reference/operator-upgrades/",
+      "/next/docs/operate/upgrade-operator/"
+    ],
+    "/docs/reference/operator-upgrade-compatibility/": [
+      "/docs/reference/operator-upgrades/",
+      "/docs/operate/upgrade-operator/"
+    ]
+  }
+}

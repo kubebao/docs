@@ -82,17 +82,13 @@ generate_page "openbaocluster" "OpenBaoCluster API" "Fields, defaults, and valid
 generate_page "openbaorestore" "OpenBaoRestore API" "Fields, defaults, and validation for the OpenBaoRestore API." 2
 generate_page "openbaotenant" "OpenBaoTenant API" "Fields, defaults, and validation for the OpenBaoTenant API." 3
 
-generate_page "openbaocluster" "OpenBaoCluster API" "Fields, defaults, and validation for the OpenBaoCluster API." 1
-generate_page "openbaorestore" "OpenBaoRestore API" "Fields, defaults, and validation for the OpenBaoRestore API." 2
-generate_page "openbaotenant" "OpenBaoTenant API" "Fields, defaults, and validation for the OpenBaoTenant API." 3
-
 status=0
 for value in openbaocluster openbaorestore openbaotenant; do
   generated_path="${TMP_DIR}/${value}.md"
   destination_path="${OUTPUT_DIR}/${value}.md"
   if [[ "${MODE}" == "check" ]]; then
     if [[ ! -f "${destination_path}" ]] || ! cmp -s "${generated_path}" "${destination_path}"; then
-      echo "Hugo API reference is out of date: ${destination_path}. Run 'make api-reference'." >&2
+      echo "Hugo API reference is out of date: ${destination_path}. Run 'make api-reference' in openbao-operator." >&2
       status=1
     fi
     continue
