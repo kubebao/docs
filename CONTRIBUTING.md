@@ -9,6 +9,9 @@ Change the presentation and local build here.
 
 [Set up the two checkouts](README.md#run-the-compatibility-check) first.
 Use a full operator commit ID to preview a different revision.
+If the candidate pins a stable documentation fix, fetch that commit in the operator clone first.
+The commit must descend from the catalog release tag. Only the manual Markdown, homepage Markdown
+and manual navigation can differ from the tag. The preview records the selected commit in `build.json`.
 
 ```sh
 revision=$(git -C "$LIFECYCLE_REPO" rev-parse HEAD)
