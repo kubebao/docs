@@ -73,11 +73,16 @@ the published bytes. New output formats can coexist with the published HTML.
 legacy URLs in the staged ledger. Each correction records the original and
 final destinations. The operator's ledger stays unchanged.
 
-[Source exceptions](catalog/lifecycle-evidence.json) record unresolved
-`verifiedBy` paths for the stable and Next manuals. An empty list means the
-page has no source list. The pinned build requires an exact match. A preview
-can resolve existing gaps. New gaps fail the build. These checks verify path
-existence only. Review the referenced code to confirm the documented behavior.
+Each checked page needs a `verifiedBy` list. The renderer checks that the
+paths exist. Review the referenced code to confirm the documented behavior.
+
+The pinned build requires an exact match with the [source exceptions](catalog/lifecycle-evidence.json).
+An empty object (`{}`) means the manual has no exceptions. An empty list
+(`[]`) for a page means it has no source list. Previews can resolve existing
+gaps. New gaps fail the build.
+
+To reproduce an older manual with obsolete paths or missing lists, use the
+revision of this repository that pinned that manual.
 
 ## Update the baseline
 

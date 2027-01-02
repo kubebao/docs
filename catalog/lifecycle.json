@@ -1,10 +1,10 @@
 {
   "repository": "openbao-operator",
-  "commit": "54fea2e8af065387e38f05b1d0a6b8c4f31d1e29",
+  "commit": "15427c1942562abe0678a1f8f33821d5d16edaa0",
   "release": "0.7.1",
   "stable": "7d0bb98920521b75083fb8ae9d7b0bbdcd199e09",
-  "pages": "2524ffb5ecb14f4aa5dc509624abfbd5b8c0ca39",
-  "stableManual": "4033707553ef5252bdbfcf32b96c8d6c5f7f0ef1",
+  "pages": "dc603c2f2dd410d0c726884ba511638bb63c1b26",
+  "stableManual": "a272afd9fc337c6c9ddbcc0cfe95749f67e2bced",
   "stableExtraBlobs": {
     "SECURITY.md": "a8b396a142906e61f87ff34e4b42156ccf6444ba",
     "api/stability/README.md": "b774d4e2fee2a3281faaba63103bb2538f52d76d",

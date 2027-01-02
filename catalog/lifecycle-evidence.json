@@ -1,51 +1,5 @@
 {
   "schemaVersion": 1,
-  "0.7.x": {
-    "website/content/docs/_index.md": [],
-    "website/content/docs/configure/network.md": [
-      "internal/controller/openbaocluster/status_api_server_network.go"
-    ],
-    "website/content/docs/configure/storage.md": [
-      "internal/controller/openbaocluster/status_audit_file_storage.go",
-      "internal/controller/openbaocluster/status_condition_builders.go"
-    ],
-    "website/content/docs/get-started/create-cluster.md": [
-      "internal/controller/openbaocluster/status_user_access_bootstrap.go"
-    ],
-    "website/content/docs/get-started/prepare-day-2.md": [
-      "docs/user-guide/openbaocluster/operations/upgrades.md"
-    ],
-    "website/content/docs/operate/openbao-270.md": [],
-    "website/content/docs/operate/production-readiness.md": [
-      "internal/controller/openbaocluster/status_production_ready.go",
-      "internal/controller/openbaocluster/status_production_ready_test.go"
-    ],
-    "website/content/docs/operate/recover-failed-rollback.md": [
-      "internal/controller/openbaocluster/status_upgrade_helpers.go"
-    ],
-    "website/content/docs/operate/recover-sealed.md": [
-      "internal/controller/openbaocluster/status_cloud_unseal_identity.go"
-    ],
-    "website/content/docs/operate/troubleshoot.md": [
-      "internal/controller/openbaocluster/status_condition_builders.go",
-      "internal/controller/openbaocluster/status_tls.go",
-      "internal/controller/openbaocluster/status_api_server_network.go",
-      "internal/controller/openbaocluster/status_gateway_integration.go",
-      "internal/controller/openbaocluster/status_acme_integration.go"
-    ],
-    "website/content/docs/reference/_index.md": [],
-    "website/content/docs/reference/compatibility.md": [
-      "internal/service/upgrade/bluegreen/version_compatibility.go"
-    ],
-    "website/content/docs/reference/known-limitations.md": [
-      "internal/controller/openbaocluster/status_helpers.go"
-    ],
-    "website/content/docs/reference/release-lifecycle.md": [
-      "docs/contribute/release-management.md"
-    ],
-    "website/content/docs/security/supply-chain.md": [
-      "internal/service/restore/manager_running.go"
-    ]
-  },
+  "0.7.x": {},
   "next": {}
 }
