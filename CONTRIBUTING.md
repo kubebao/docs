@@ -10,8 +10,11 @@ Change the presentation and local build here.
 [Set up the two checkouts](README.md#run-the-compatibility-check) first.
 Use a full operator commit ID to preview a different revision.
 If the candidate pins a stable documentation fix, fetch that commit in the operator clone first.
-The commit must descend from the catalog release tag. Only the manual Markdown, homepage Markdown
-and manual navigation can differ from the tag. The preview records the selected commit in `build.json`.
+The commit must descend from the release tag in the [catalog](catalog/lifecycle.json).
+You can preview changes to the manual Markdown, homepage Markdown and manual navigation.
+Other changes under `website/` fail the build. If the commit changes files outside
+`website/`, those changes must exactly match the reviewed files in `stableExtraBlobs`.
+The preview records the selected commit in `build.json`.
 
 ```sh
 revision=$(git -C "$LIFECYCLE_REPO" rev-parse HEAD)
@@ -85,10 +88,14 @@ existence only. Review the referenced code to confirm the documented behavior.
    Confirm that the release tag resolves to `stable`. Set `stableManual` to
    the commit selected by `sourceRef` in the operator’s `website/data/version_lines.yaml`.
    If that value names the release tag, use the same commit for both fields.
-   For a later commit, review the documentation changes against the tag.
-3. Review any changes to source exceptions or redirect destinations against
+3. Compare the stable manual commit with the release tag. Review every change outside
+   `website/` separately. For each such file, record its path and full Git blob ID in
+   `stableExtraBlobs`. Use `git ls-tree <manual-commit> -- <path>` in the operator clone
+   to check the file mode and blob ID. Only regular files with mode `100644` qualify.
+   The renderer checks these files without importing them. Use `{}` when only the manual changed.
+4. Review any changes to source exceptions or redirect destinations against
    those revisions. Correct the source when possible.
-4. Run `make check`. Review `.build/compatibility/build.json` and the affected
+5. Run `make check`. Review `.build/compatibility/build.json` and the affected
    manual pages before proposing the update.
 
 The operator repository controls the live site. A change here does not deploy it.

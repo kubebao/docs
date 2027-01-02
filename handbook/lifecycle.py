@@ -72,7 +72,7 @@ def review_sources(tree, line, pages, directory, accepted):
 
 
 def stable_source(source, versions):
-    """Keep the published baseline fixed. Candidates can select a documentation-only backport."""
+    """Allow manual updates while checking other changes against the reviewed release files."""
     refs = re.findall(r'^\s*sourceRef: "([^"]+)"', versions, flags=re.MULTILINE)
     require(len(refs) == 1, "expected one stable sourceRef")
     base = LIFECYCLE["stable"]
@@ -80,19 +80,30 @@ def stable_source(source, versions):
     if source.commit == LIFECYCLE["commit"]:
         require(commit == LIFECYCLE["stableManual"], "review the stable manual commit")
     stable = Source(source.repo, commit)
-    if commit == base:
-        return stable
     require(
         git(source.repo, "merge-base", base, stable.commit).decode().strip() == base,
         "the stable manual must descend from the release tag",
     )
+    reviewed = LIFECYCLE["stableExtraBlobs"]
+    extras = set()
     changed = git(source.repo, "diff", "--no-renames", "--name-only", "-z", base, stable.commit)
     for path in changed.decode().split("\0")[:-1]:
+        if path in ("website/content/_index.md", "website/data/navigation.yaml"):
+            continue
+        if path.startswith("website/content/docs/") and path.endswith(".md"):
+            continue
+        # Compare Git object IDs without reading these files into the site.
         require(
-            path in ("website/content/_index.md", "website/data/navigation.yaml")
-            or (path.startswith("website/content/docs/") and path.endswith(".md")),
+            not path.startswith("website/") and path in reviewed,
             f"stable documentation commit also changes {path}",
         )
+        require(stable.files.get(path) == "100644", f"unexpected stable file mode for {path}")
+        blob = git(source.repo, "rev-parse", "--verify", f"{stable.commit}:{path}")
+        require(blob.decode().strip() == reviewed[path], f"unreviewed stable change to {path}")
+        extras.add(path)
+    # Earlier manual-only revisions have no extra files. The pinned revision must match exactly.
+    if extras or commit == LIFECYCLE["stableManual"]:
+        require(extras == reviewed.keys(), "review the files outside the stable manual")
     return stable
 
 

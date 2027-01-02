@@ -1,8 +1,14 @@
 {
   "repository": "openbao-operator",
-  "commit": "c53c24c9138a88e708d573ad0495200f94fc8871",
+  "commit": "54fea2e8af065387e38f05b1d0a6b8c4f31d1e29",
   "release": "0.7.1",
   "stable": "7d0bb98920521b75083fb8ae9d7b0bbdcd199e09",
-  "pages": "bd66e6fcf154b1f184714d720d1c003c9d92c4c0",
-  "stableManual": "53872f1cc402ca9e7753554ee75dcf81cd28b520"
+  "pages": "2524ffb5ecb14f4aa5dc509624abfbd5b8c0ca39",
+  "stableManual": "4033707553ef5252bdbfcf32b96c8d6c5f7f0ef1",
+  "stableExtraBlobs": {
+    "SECURITY.md": "a8b396a142906e61f87ff34e4b42156ccf6444ba",
+    "api/stability/README.md": "b774d4e2fee2a3281faaba63103bb2538f52d76d",
+    "cmd/api-migration/README.md": "3df73311f235be2830cf0a30cea23c3c85b85241",
+    "hack/ci/release-please/package-lock.json": "4e063c95704d30ed1b39a831ac02a9ef6ee9b394"
+  }
 }
