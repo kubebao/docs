@@ -42,7 +42,7 @@ default. The checked-out branch and uncommitted changes do not affect that build
 
 | Reader path | Source at the pinned revisions |
 | --- | --- |
-| `/docs/` | Stable 0.7.x manual for `0.7.1` with the [recovery corrections](https://github.com/kubebao/openbao-operator/pull/1188) |
+| `/docs/` | Stable 0.7.x manual for `0.7.1` with the [recovery corrections](https://github.com/kubebao/openbao-operator/pull/1188) and [migration guidance](https://github.com/kubebao/openbao-operator/pull/1196) |
 | `/0.6.x/docs/` | Previous stable manual from `website/snapshots/0.6.x` |
 | `/next/docs/` | Operator development manual from `website/content/docs`, marked unreleased |
 | `/project/`, `/releases/`, `/contribute/` | Shared pages from `website/content` |
